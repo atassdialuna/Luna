@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+/* Système de design de Luna */
+@theme {
+  --color-creme: #FAF7F2;
+  --color-beige: #EDE4DA;
+  --color-poudre: #DDB9BC;
+  --color-rose: #B77D8A;
+  --color-lavande: #E9E3F0;
+  --color-violet: #9A86AD;
+  --color-ink: #514B4A;
+  --color-muted: #948985;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --shadow-soft: 0 1px 2px rgb(81 75 74 / 0.04), 0 6px 22px rgb(81 75 74 / 0.06);
+  --shadow-sheet: 0 -10px 40px rgb(81 75 74 / 0.12);
+
+  --animate-fade: fade 0.28s ease-out both;
+  --animate-sheet: sheet 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes sheet { from { transform: translateY(100%); } to { transform: none; } }
+}
+
+html { -webkit-tap-highlight-color: transparent; background: var(--color-creme); -webkit-text-size-adjust: 100%; }
+body { margin: 0; overscroll-behavior-y: none; }
+:focus-visible { outline: 2px solid var(--color-violet); outline-offset: 2px; }
+.recharts-wrapper, .recharts-surface { outline: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
