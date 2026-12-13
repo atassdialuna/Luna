@@ -24,6 +24,6 @@ function serviceWorker(): Plugin {
 
 export default defineConfig({
   // Chemins relatifs : fonctionne quel que soit le nom du dépôt GitHub Pages.
-  base: './',
+  base: '/Luna/',
   plugins: [react(), tailwindcss(), serviceWorker()],
 });
