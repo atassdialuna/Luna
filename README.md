@@ -72,10 +72,10 @@ npm run typecheck  # vérification TypeScript
 ## Organisation du code
 ```
 src/
-├── domain/      Logique pure : dates (date-fns), calcul des cycles, phases, prévisions, modèle de données
+├── domain/      Logique pure : dates (date-fns), calcul des cycles, phases, prévisions, pleines lunes, modèle de données
 ├── data/        Stockage local IndexedDB (db.ts), état de l'application (useLuna.ts), données de démonstration
 ├── ui/          Système de design : couleurs, composants, tableau « jour par jour »
-├── features/    Écrans : home, calendar, journal, reports (Recharts), settings
+├── features/    Écrans : home, calendar, journal, period (confirmation des règles), reports (Recharts), settings
 ├── sw.js        Service worker (hors ligne), complété automatiquement au build
 ├── App.tsx      Navigation (barre inférieure sur mobile, latérale sur ordinateur)
 └── main.tsx     Point d'entrée
@@ -87,7 +87,14 @@ src/
 - **Cycle** : du 1er jour des règles à la veille des règles suivantes. Deux jours de règles séparés d'au plus un jour sans règles appartiennent aux mêmes règles.
 - **Durées habituelles** : moyenne des 6 derniers cycles ou des 6 dernières règles. Elles sont modifiables à la main jusqu'au cycle complet suivant, et n'agissent que sur les prévisions.
 - **Ovulation estimée** : 14 jours avant les règles suivantes.
-- **SPM** : les 7 jours qui précèdent les règles.
+- **SPM** : les 4 jours qui précèdent le début estimé des règles (jamais en même temps que les règles).
+- **Confirmation des règles** : le jour estimé, Luna demande « Tes règles ont-elles commencé aujourd'hui ? ».
+  - *Oui* : le jour même et les 2 jours suivants sont enregistrés comme règles.
+  - *Non* : la date estimée passe au lendemain, la durée estimée du cycle en cours gagne un jour, et la question revient le lendemain.
+  - La question n'est posée qu'une fois par jour. Les réponses sont enregistrées sur l'appareil (IndexedDB, clé `confirmation`).
+  - Une erreur se corrige avec « Modifier mes règles » dans le calendrier.
+- **Durées** : la durée *réelle* d'un cycle est mesurée entre deux débuts de règles enregistrés. La durée *estimée* du cycle en cours vaut la durée habituelle, plus les éventuels décalages.
+- **Pleine lune** : petite lune dans le calendrier, uniquement le jour de la pleine lune (heure locale de l'appareil). Elle est calculée sur l'appareil, hors ligne (algorithme de Meeus).
 - **Forte libido** : jour où la libido a été notée 4 ou 5.
 
 *Les estimations sont indicatives. Elles ne constituent ni un avis médical ni une méthode de contraception.*
